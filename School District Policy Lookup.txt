@@ -1,0 +1,104 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>California School District Mirabelli Policy Lookup</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.5; }
+    select, button { font-size: 16px; padding: 8px; margin: 8px 0; width: 100%; max-width: 400px; }
+    #result { margin-top: 24px; padding: 16px; border: 1px solid #ddd; border-radius: 8px; background: #f9f9f9; white-space: pre-wrap; }
+    .disclaimer { font-size: 0.85em; color: #666; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <h1>California School District Policy Lookup</h1>
+  <p>Select your county, then your district, to view the relevant policy information.</p>
+
+  <label for="county">County</label><br>
+  <select id="county">
+    <option value="">-- Select County --</option>
+  </select><br>
+
+  <label for="district">District</label><br>
+  <select id="district" disabled>
+    <option value="">-- Select District --</option>
+  </select>
+
+  <div id="result"></div>
+
+  <p class="disclaimer">
+    This is provided for informational purposes only and is not legal advice. 
+    Policies may change. Always verify with the district’s official sources.
+  </p>
+
+  <script>
+    // Replace this object with your real data
+    // Structure: "County Name": { "District Name": "Policy text or notes here" }
+    const data = {
+      "Alameda": {
+        "Oakland Unified": "Policy text or summary for Oakland Unified goes here.",
+        "Berkeley Unified": "Policy text or summary for Berkeley Unified goes here."
+      },
+      "Contra Costa": {
+        "Mount Diablo Unified": "Policy text or summary for Mount Diablo Unified goes here.",
+        "Pleasant Hill area district example": "Policy text here."
+      },
+      "Los Angeles": {
+        "Los Angeles Unified": "Policy text or summary for LAUSD goes here."
+      }
+      // Add the rest of your counties and districts the same way
+    };
+
+    const countySelect = document.getElementById('county');
+    const districtSelect = document.getElementById('district');
+    const resultDiv = document.getElementById('result');
+
+    // Populate counties
+    Object.keys(data).sort().forEach(county => {
+      const opt = document.createElement('option');
+      opt.value = county;
+      opt.textContent = county;
+      countySelect.appendChild(opt);
+    });
+
+    countySelect.addEventListener('change', () => {
+      const county = countySelect.value;
+      districtSelect.innerHTML = '<option value="">-- Select District --</option>';
+      resultDiv.textContent = '';
+      districtSelect.disabled = !county;
+
+      if (county && data[county]) {
+        Object.keys(data[county]).sort().forEach(district => {
+          const opt = document.createElement('option');
+          opt.value = district;
+          opt.textContent = district;
+          districtSelect.appendChild(opt);
+        });
+      }
+    });
+
+    districtSelect.addEventListener('change', () => {
+      const county = countySelect.value;
+      const district = districtSelect.value;
+      if (county && district && data[county] && data[county][district]) {
+        resultDiv.textContent = data[county][district];
+      } else {
+        resultDiv.textContent = '';
+      }
+    });
+  </script>
+</body>
+</html>
+```
+
+### How to put your data in
+Inside the `const data = { ... }` block, follow the same pattern for every county and district. Example:
+
+```js
+"San Diego": {
+  "San Diego Unified": "Your notes or policy language here.",
+  "Escondido Union": "Your notes or policy language here."
+}
+```
